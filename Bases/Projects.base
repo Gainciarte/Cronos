@@ -1,0 +1,67 @@
+filters:
+  and:
+    - type == "project"
+properties:
+  file.name:
+    displayName: Project
+  description:
+    displayName: Description
+  status:
+    displayName: Status
+  modified:
+    displayName: Last edit
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status == "active"
+    order:
+      - file.name
+      - description
+      - modified
+    sort:
+      - property: modified
+        direction: DESC
+  - type: table
+    name: Paused
+    filters:
+      and:
+        - status == "paused"
+    order:
+      - file.name
+      - description
+      - modified
+  - type: table
+    name: Pending
+    filters:
+      and:
+        - status == "pending"
+    order:
+      - file.name
+      - description
+      - modified
+  - type: table
+    name: Done
+    filters:
+      and:
+        - status == "done"
+    order:
+      - file.name
+      - description
+      - modified
+  - type: table
+    name: Archived
+    filters:
+      and:
+        - status == "archived"
+    order:
+      - file.name
+      - description
+      - modified
+  - type: table
+    name: All
+    order:
+      - file.name
+      - status
+      - modified

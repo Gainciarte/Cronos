@@ -1,0 +1,13 @@
+# Obsidian writes these on its own; they are not part of the notebook.
+.obsidian/
+.trash/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Never commit secrets, even by accident
+.env
+*.pem
+*.key
