@@ -11,6 +11,7 @@
   <img alt="format" src="https://img.shields.io/badge/format-Markdown-2f81f7?style=flat-square">
   <img alt="works with" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Hermes-3fb950?style=flat-square">
   <img alt="obsidian" src="https://img.shields.io/badge/Obsidian-optional-7c3aed?style=flat-square">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
 </p>
 
 ---
@@ -139,4 +140,4 @@ During setup the agent can install the Obsidian skills (`github.com/obsidianmd/o
 
 ## License
 
-The notebook is yours: the notes, the structure and the instructions are your content. The optional Obsidian skills keep their own MIT license and belong to their author.
+**MIT.** Use it, copy it, change it, ship it, sell it: the only thing asked is to keep the copyright notice. The file is [LICENSE](LICENSE). Your own notes stay yours, and the optional Obsidian skills keep their own MIT license and belong to their author.
