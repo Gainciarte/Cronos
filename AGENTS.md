@@ -93,6 +93,7 @@ Rules for writing:
 - When done, move it to the **Recently completed** block at the bottom of `TASK.md`, with when it was closed and one line of outcome, also when someone other than the owner did it (say who). It stays there until the block holds ten rows, and the oldest of them leaves for `TASK-Archive.md`. If the result still has to reach the notebook ("he sent me the prices"), open a new row for that.
 - **`TASK-Archive.md` is a table, newest first:** `| Created | Closed | Task | Owner | Outcome |`, one line per task, no paragraphs, and **both dates with time** (`YYYY-MM-DD HH:mm`): `Created` is copied from the row, `Closed` is the moment you closed it. When the table passes about 300 rows, the **current year stays** in `TASK-Archive.md` and the older years move to `TASK-Archive-<year>.md`; if a single year passes 300 rows on its own, the oldest half of that year goes to `TASK-Archive-<year>-2.md`. Say where the rows went: an archive nobody can find is the same as no archive.
 - **Mirror the tasks when `PROFILE.md` declares one.** It is **one way**, from `TASK.md` to the mirror: every new row is created there, every change of state is reflected, and a row the user completes in the mirror is completed here. What the user adds in the mirror does **not** enter `TASK.md`, unless they give the row a project (the inbox stays in the mirror). If the mirror cannot be updated, say so in the same session and leave a note of what is pending: a task closed here and still open there is worse than no mirror at all.
+- **A rewritten row is rewritten in the mirror in the same step.** The title there is a short sentence written by hand, not the row itself, so nothing regenerates it: when the text of an open row changes, update its title and description before closing the step. And check the text, not only the count: ten rows and ten tasks look perfectly in sync while one of them still says what you just corrected.
 
 ## 7. Handoffs
 
@@ -106,7 +107,7 @@ The notebook is a private git repository, and the repository is the real copy: w
 - **Commit and push every meaningful change**, with a message that says what changed: one commit for a short session, several for a long one.
 - **Never rewrite published history** and **never commit secrets**.
 - **One writer at a time:** never edit the same note from two machines at once.
-- **Bump the version when the contract changes.** The number and the rule live in the *Version* section of `README.md`: `MAJOR` when a file, a column or a folder changes, `MINOR` when only wording, a rule, a template or a view improves. Add the dated line to its table in the same commit, and tag that commit (`git tag v1.1`).
+- **Bump the version when the contract changes.** The number and the rule live in the *Releases* section of `README.md`: `MAJOR` when a file, a column or a folder changes, `MINOR` when a rule, a template or a view is added, `PATCH` when one is corrected. Add the dated line to its table in the same commit, and tag that commit (`git tag v1.0.1`).
 - **On a conflict, stop.** Do not pick a version by guessing: say what clashed, ask the user which one wins, resolve, then push.
 
 ### 8.1 Two ways to use the notebook
