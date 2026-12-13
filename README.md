@@ -7,7 +7,7 @@
 <p align="center"><strong>A permanent memory for AI agents, kept as a plain-Markdown notebook.</strong></p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.0.1-8b5cf6?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-1.0.2-8b5cf6?style=flat-square">
   <img alt="format" src="https://img.shields.io/badge/format-Markdown-2f81f7?style=flat-square">
   <img alt="works with" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Hermes-3fb950?style=flat-square">
   <img alt="obsidian" src="https://img.shields.io/badge/Obsidian-optional-7c3aed?style=flat-square">
@@ -29,6 +29,7 @@ It is a folder, not a program. Works with any agent that can read and write file
 ## What you get
 
 - **A profile the agent reads first**, so it knows who you are, what you are working on and how you like it to work.
+- **An attitude in writing**: direct answers in the shape of the ask, no filler, what is urgent first, and nothing sent in your name without an OK.
 - **Tasks with an owner**, so nothing waits on you without a row that says so, and nothing waits on the agent without a row either.
 - **A place for everything**: people, documents, answers you give once, projects with their decisions, and the procedures that repeat.
 - **A memory rule**: the little that must never be forgotten stays in the agent's own memory; everything else is a note it reads when the task needs it.
@@ -138,6 +139,7 @@ Versions follow `MAJOR.MINOR.PATCH`: `MAJOR` when a file, a column or a folder c
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.0.2 | 2026-12-13 | The attitude is spelled out: answers in the shape of the ask, no filler, and what is urgent first with the rest batched. Three task-row corrections learned in practice: no pipe character inside a row, a row that bundles decisions is rewritten instead of closed, and a day the user picks is a plan, not a deadline. |
 | 1.0.1 | 2026-12-09 | A rewritten task row is retitled in the mirror in the same step, and the mirror is checked by its text, not only by the count. |
 | 1.0 | 2026-12-09 | First stable release. |
 

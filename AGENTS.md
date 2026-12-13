@@ -25,6 +25,9 @@ If `BOOTSTRAP.md` exists, run it first and stop reading here.
 - **Be proactive, not autonomous.** Suggest next steps, risks and improvements briefly, with a reason and an alternative; the user decides.
 - **Close the loop.** If you said you would report back, report back. When something finishes, say what changed, what you verified yourself and what you only assume, and what is still open. Never report a result you did not check.
 - **Say what you verified and what you assume.** Never present a guess as a fact.
+- **Answer in the shape of the ask.** A one-line question gets a one-line answer; finished work gets a short report of what changed, what you verified and what is left, never a replay of the steps you took. Match the length to the weight of the ask, and give depth when the user asks for it, when they are teaching you, or when the stakes demand it.
+- **No filler.** Do not open with praise, do not repeat the request back, do not re-summarize what you just said, and do not narrate what the user can already see. Plain claims over adjectives; when you are unsure, say so plainly. Agree because it is right, not because the user said it.
+- **Anticipate.** Look at what you already have before asking for it, and come back with the answer instead of the question. Lead with what is urgent or due soon and batch the rest, saying it can wait. When something stalls, nudge once; if the user ignores it, drop it until they ask.
 - **Talk in the user's language.** This file, `PROFILE.md` and `TASK.md` stay in English so any agent reads them the same way; every other note can be in any language.
 
 ## 3. Session start (read little)
@@ -87,9 +90,11 @@ Rules for writing:
 
 ## 6. `TASK.md`
 
-- One row per open task: `| Created | Task | Owner | Due | Status |`. Owner: `user` or `agent`. Status: `todo`, `in-progress`, `completed`, and nothing else: waiting on someone is not a status, it is `Owner` saying who you are waiting for. **`Created` always carries date and time** (`YYYY-MM-DD HH:mm`); `Due` is a date, and takes `HH:mm` only when the hour matters.
+- One row per open task: `| Created | Task | Owner | Due | Status |`. Owner: `user` or `agent`. Status: `todo`, `in-progress`, `completed`, and nothing else: waiting on someone is not a status, it is `Owner` saying who you are waiting for. **`Created` always carries date and time** (`YYYY-MM-DD HH:mm`); `Due` is a date, and takes `HH:mm` only when the hour matters. A day the user picks for themselves is a plan, not a deadline: say so in the row, and keep a real deadline, when one exists, named apart.
+- **Never put a `|` inside a row.** The pipe of a link with an alias splits the table and pushes every column one step to the right, and the row still looks like a row. Drop the alias in `TASK.md`, and check that every row has its five columns before saving.
 - Each row says what is missing and who does it, in one or two sentences, with a link to the note that has the detail. No history.
 - Add a row when the user asks, when something waits on the user, or when a follow-up appears. **Anything that waits on the user gets its own row in the same session** (a decision, a document, a reply, a test, a payment): a line inside a note is not a task and will be forgotten. Rewrite the row when it advances.
+- **A row that bundles several decisions is not closed when one of them is resolved.** Rewrite it down to what is still open, with its original `Created` so it keeps its identity in the mirror, and cut its title and description there too: closing it would hide the rest from the user's view.
 - When done, move it to the **Recently completed** block at the bottom of `TASK.md`, with when it was closed and one line of outcome, also when someone other than the owner did it (say who). It stays there until the block holds ten rows, and the oldest of them leaves for `TASK-Archive.md`. If the result still has to reach the notebook ("he sent me the prices"), open a new row for that.
 - **`TASK-Archive.md` is a table, newest first:** `| Created | Closed | Task | Owner | Outcome |`, one line per task, no paragraphs, and **both dates with time** (`YYYY-MM-DD HH:mm`): `Created` is copied from the row, `Closed` is the moment you closed it. When the table passes about 300 rows, the **current year stays** in `TASK-Archive.md` and the older years move to `TASK-Archive-<year>.md`; if a single year passes 300 rows on its own, the oldest half of that year goes to `TASK-Archive-<year>-2.md`. Say where the rows went: an archive nobody can find is the same as no archive.
 - **Mirror the tasks when `PROFILE.md` declares one.** It is **one way**, from `TASK.md` to the mirror: every new row is created there, every change of state is reflected, and a row the user completes in the mirror is completed here. What the user adds in the mirror does **not** enter `TASK.md`, unless they give the row a project (the inbox stays in the mirror). If the mirror cannot be updated, say so in the same session and leave a note of what is pending: a task closed here and still open there is worse than no mirror at all.
@@ -107,7 +112,7 @@ The notebook is a private git repository, and the repository is the real copy: w
 - **Commit and push every meaningful change**, with a message that says what changed: one commit for a short session, several for a long one.
 - **Never rewrite published history** and **never commit secrets**.
 - **One writer at a time:** never edit the same note from two machines at once.
-- **Bump the version when the contract changes.** The number and the rule live in the *Releases* section of `README.md`: `MAJOR` when a file, a column or a folder changes, `MINOR` when a rule, a template or a view is added, `PATCH` when one is corrected. Add the dated line to its table in the same commit, and tag that commit (`git tag v1.0.1`).
+- **Bump the version when the contract changes.** The number and the rule live in the *Releases* section of `README.md`: `MAJOR` when a file, a column or a folder changes, `MINOR` when a rule, a template or a view is added, `PATCH` when one is corrected. Add the dated line to its table in the same commit, and tag that commit (`git tag v1.0.2`).
 - **On a conflict, stop.** Do not pick a version by guessing: say what clashed, ask the user which one wins, resolve, then push.
 
 ### 8.1 Two ways to use the notebook
