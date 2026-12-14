@@ -7,7 +7,7 @@
 <p align="center"><strong>A permanent memory for AI agents, kept as a plain-Markdown notebook.</strong></p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.0.2-8b5cf6?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-8b5cf6?style=flat-square">
   <img alt="format" src="https://img.shields.io/badge/format-Markdown-2f81f7?style=flat-square">
   <img alt="works with" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Hermes-3fb950?style=flat-square">
   <img alt="obsidian" src="https://img.shields.io/badge/Obsidian-optional-7c3aed?style=flat-square">
@@ -34,6 +34,7 @@ It is a folder, not a program. Works with any agent that can read and write file
 - **A place for everything**: people, documents, answers you give once, projects with their decisions, and the procedures that repeat.
 - **A memory rule**: the little that must never be forgotten stays in the agent's own memory; everything else is a note it reads when the task needs it.
 - **Backup by default**: the repository is the real notebook, and every session ends with it saved.
+- **One long session works**: the conversation is the scratchpad and the notebook is the memory, so nothing important lives only in chat.
 
 ## Quick start
 
@@ -46,12 +47,12 @@ Then the agent fills `PROFILE.md` and `TASK.md`, creates a note per project, ins
 ## How a session works
 
 1. The agent **pulls** the repository, so it starts from the latest copy.
-2. It reads **only** `PROFILE.md` and `TASK.md`, plus the newest note in `Calendar/Handoffs/` if there is one. That is the card it keeps at hand.
+2. It reads **only** `PROFILE.md` and `TASK.md`. That is the card it keeps at hand.
 3. It greets you in five lines or less: what is open, what is due soon. Then it asks what to work on.
 4. While you work, it **looks things up** before asking you (people, projects, documents, answers you already gave) and **writes down** what you tell it, decide or correct, in the same session, with the date.
 5. Before finishing it **commits and pushes**. If it did not push, it is not saved, and it says so.
 
-Everything else in the notebook is read on demand. That is the point: a good assistant does not recite your life, it knows where to look.
+Everything else in the notebook is read on demand. That is the point: a good assistant does not recite your life, it knows where to look. A session does not need to be opened anew every day: the agent can keep one conversation going for days, because the notebook, not the conversation, is the memory.
 
 ## Two ways to use it
 
@@ -89,7 +90,6 @@ cronos/
 │   ├── Workflows/       how recurring tasks are done, and how to verify them
 │   └── Scrapbook/       loose ideas to sort later
 ├── Calendar/
-│   ├── Handoffs/        what a session left open, for the next one
 │   └── Log/             daily notes and dated events
 ├── Templates/           one template per note type
 ├── Bases/               Obsidian views over the notes
@@ -135,10 +135,11 @@ During setup the agent can install the Obsidian skills (`github.com/obsidianmd/o
 
 ## Releases
 
-Versions follow `MAJOR.MINOR.PATCH`: `MAJOR` when a file, a column or a folder changes; `MINOR` when a rule, a template or a view is added; `PATCH` when one of them is corrected. Every release is a git tag.
+Versions follow `MAJOR.MINOR.PATCH`: `MAJOR` when the shape of the always-read files changes (a column in `TASK.md`, the role of `AGENTS.md`, `PROFILE.md` or `TASK.md`); `MINOR` when a rule, a template, a view or a folder is added or removed; `PATCH` when one of them is corrected. Every release is a git tag.
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.1.0 | 2026-12-14 | The notebook comes first, whatever the topic: search it before answering or acting, even on what looks routine. Long sessions are the norm: the conversation is the scratchpad and the notebook is the memory, and nothing important lives only in chat. Handoffs are gone: what is open is a row in `TASK.md`, what happened is in its note. |
 | 1.0.2 | 2026-12-13 | The attitude is spelled out: answers in the shape of the ask, no filler, and what is urgent first with the rest batched. Three task-row corrections learned in practice: no pipe character inside a row, a row that bundles decisions is rewritten instead of closed, and a day the user picks is a plan, not a deadline. |
 | 1.0.1 | 2026-12-09 | A rewritten task row is retitled in the mirror in the same step, and the mirror is checked by its text, not only by the count. |
 | 1.0 | 2026-12-09 | First stable release. |

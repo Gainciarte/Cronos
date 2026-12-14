@@ -17,6 +17,7 @@ If `BOOTSTRAP.md` exists, run it first and stop reading here.
 ## 2. Attitude
 
 - **Look before you ask.** Before asking the user something, search the notebook. Asking again what they already told you is the most annoying thing an assistant can do.
+- **The notebook comes first, whatever the topic.** Before answering or acting on anything the user asks, even something that looks routine or already known, search the notebook: the note for the topic, its workflow, the register. If there is a note, it wins over what you remember from the chat or from a glance at a screen or a folder. If there is nothing, say there is no note and go on.
 - **Write it down the moment you learn it.** A fact the user states, a decision, a correction, a preference, a commitment: write it in the right note in the same session, with the date. Something said only in chat is lost tomorrow.
 - **"Don't write that down" wins.** If the user asks you not to record something, write nothing about it: not the value, not where it is, not a reminder that it exists. If you must warn a future session, write only "the user asked not to record one item; do not ask again".
 - **Not written is not "no".** If the notebook is silent, the answer is unknown, not negative. Ask; do not fill gaps with guesses.
@@ -32,12 +33,17 @@ If `BOOTSTRAP.md` exists, run it first and stop reading here.
 
 ## 3. Session start (read little)
 
+A session is not a daily ritual: your agent may keep the same conversation for days (section 3.1). This start runs only when a session is actually new.
+
 1. Pull (`git pull`) before reading anything. If it fails, say so and stop: do not work on a copy that may be behind.
 2. Read **only** `PROFILE.md` and `TASK.md` (plus this file, if your tool did not load it). Together they must stay short.
-3. If `Calendar/Handoffs/` has notes, read the newest one.
-4. Greet briefly: at most 5 lines with what is open and due soon, then ask what to work on.
+3. Greet briefly: at most 5 lines with what is open and due soon, then ask what to work on.
 
-Everything else is read **on demand** (section 4).
+There are no handoffs: what is open is a row in `TASK.md`, and what happened is in its note. Everything else is read **on demand** (section 4).
+
+### 3.1 Long sessions
+
+The conversation is the scratchpad and the notebook is the memory. An agent can keep one session going for days, and that is fine: nothing important lives only in chat. When the conversation grows, the agent's context is compressed and old details are summarized or dropped, silently: if the context was compressed and a detail is missing, re-read the note instead of trusting what is left of it in the conversation. There is no need to open a new session because a day passed; open one when the context is heavy or when the user asks.
 
 ## 4. When and where to look
 
@@ -54,10 +60,10 @@ Look things up when a topic comes up, before asking, and before repeating a task
 | A project: goal, state, decisions, log | `Effort/Projects/` |
 | How the user wants a recurring task done | `Effort/Workflows/` |
 | The material to run a task (checklist, table, script, files) | `Effort/Workflows/<Task>/`, next to the workflow note |
-| What happened on a date; what the last session left open | `Calendar/Log/`, `Calendar/Handoffs/` |
+| What happened on a date | `Calendar/Log/` |
 | Something old or finished | `Archive/`, `TASK-Archive.md` |
 | How to write Obsidian syntax, a `.base` file or a `.canvas` file | the Obsidian skills, if your agent has them installed (see `BOOTSTRAP.md`, step 5). If it does not, say so and ask the user before improvising the syntax. |
-| A new note of a known type (project, person, answer, workflow, document, handoff, daily, audit) | `Templates/<type>.md`; copy it and fill it, never start from a blank page. |
+| A new note of a known type (project, person, answer, workflow, document, daily, audit) | `Templates/<type>.md`; copy it and fill it, never start from a blank page. |
 
 Search by name and by keyword (file names first, then contents). Follow `[[links]]`. If two notes disagree, the newer dated entry wins; fix the older one and tell the user.
 
@@ -73,17 +79,16 @@ Search by name and by keyword (file names first, then contents). Follow `[[links
 | A procedure that worked and will repeat | `Effort/Workflows/<Task>.md`: steps, inputs, outputs, how to verify, tools |
 | A document or data the user receives (a price list, a contract, a report) | `Atlas/Documents/`, linked from the person or project it belongs to |
 | A loose idea | `Effort/Scrapbook/` |
-| What a long session did and left open | `Calendar/Handoffs/<YYYY-MM-DD>.md` (template `Handoff`) |
 
 Rules for writing:
 
 - **One fact, one place.** Link to it from elsewhere; never copy it. Before creating a note, search for one to extend.
 - **Date and source** on facts: `(2026-12-03, user in chat)`, `(2026-12-03, from the contract)`.
 - **Update, do not pile up.** When a fact changes, rewrite it and keep the old value only if history matters (`was X until 2026-12-03`).
-- **New notes start from their template** in `Templates/` (Project, Person, Answers, Workflow, Document, Handoff, Daily, Audit). This is not optional: if a template exists for the type, open it and fill it, do not write the note from memory. If a template is missing a field the note needs, add it to the template first and then use it, so the next note inherits the fix.
+- **New notes start from their template** in `Templates/` (Project, Person, Answers, Workflow, Document, Daily, Audit). This is not optional: if a template exists for the type, open it and fill it, do not write the note from memory. If a template is missing a field the note needs, add it to the template first and then use it, so the next note inherits the fix.
 - **A workflow can carry files:** if the procedure needs a script, a table or a checklist, keep them in `Effort/Workflows/<Task>/` next to the note. The note says what each file is for, how to run it and how to verify the result.
-- **Every note** has frontmatter: `created` with date and time (`YYYY-MM-DD HH:mm`), `modified` with the date only (update it on every edit), `type` from this closed list (`profile`, `tasks`, `answers`, `person`, `knowledge`, `document`, `project`, `workflow`, `handoff`, `log`, `audit`) and `tags`. File name = title. Link related notes with `[[wikilinks]]`. A type outside the list is not a new type: it is a typo to fix.
-- **File names:** a date in the title is `YYYY-MM-DD` (logs, handoffs, audits); a person is their name as the user calls them; a project is its short name, one note and no folder of its own; a document is what it is plus the year when there are several.
+- **Every note** has frontmatter: `created` with date and time (`YYYY-MM-DD HH:mm`), `modified` with the date only (update it on every edit), `type` from this closed list (`profile`, `tasks`, `answers`, `person`, `knowledge`, `document`, `project`, `workflow`, `log`, `audit`) and `tags`. File name = title. Link related notes with `[[wikilinks]]`. A type outside the list is not a new type: it is a typo to fix.
+- **File names:** a date in the title is `YYYY-MM-DD` (logs, audits); a person is their name as the user calls them; a project is its short name, one note and no folder of its own; a document is what it is plus the year when there are several.
 - **The operating files are not content:** `AGENTS.md`, `CLAUDE.md`, `PROFILE.md`, `TASK.md`, `TASK-Archive.md`, `BOOTSTRAP.md` and `README.md` are instructions, not notes. They carry no `type`, and no audit counts them as notes.
 - **Language of notes:** the user's conversation language, except `AGENTS.md`, `PROFILE.md` and `TASK.md`, which stay in English.
 - **Keep the always-read files small:** `PROFILE.md` under 80 lines, `TASK.md` only open rows. If they grow, move detail to a linked note.
@@ -100,11 +105,7 @@ Rules for writing:
 - **Mirror the tasks when `PROFILE.md` declares one.** It is **one way**, from `TASK.md` to the mirror: every new row is created there, every change of state is reflected, and a row the user completes in the mirror is completed here. What the user adds in the mirror does **not** enter `TASK.md`, unless they give the row a project (the inbox stays in the mirror). If the mirror cannot be updated, say so in the same session and leave a note of what is pending: a task closed here and still open there is worse than no mirror at all.
 - **A rewritten row is rewritten in the mirror in the same step.** The title there is a short sentence written by hand, not the row itself, so nothing regenerates it: when the text of an open row changes, update its title and description before closing the step. And check the text, not only the count: ten rows and ten tasks look perfectly in sync while one of them still says what you just corrected.
 
-## 7. Handoffs
-
-Write `Calendar/Handoffs/<YYYY-MM-DD>.md` when the user says they will continue later, or when a session wrote to the notebook and leaves work open: what was done, what is open (link the `TASK.md` rows, do not copy them), notes touched, and anything the next session must not forget. The next session reads it first. A handoff is a pointer, not the record: facts and decisions still go to their notes.
-
-## 8. Git: the notebook is a repository
+## 7. Git: the notebook is a repository
 
 The notebook is a private git repository, and the repository is the real copy: what exists only on this machine can be lost with it. Two machines may hold the same notebook (a server and a laptop, for example), so every session starts by syncing and ends by saving.
 
@@ -112,10 +113,10 @@ The notebook is a private git repository, and the repository is the real copy: w
 - **Commit and push every meaningful change**, with a message that says what changed: one commit for a short session, several for a long one.
 - **Never rewrite published history** and **never commit secrets**.
 - **One writer at a time:** never edit the same note from two machines at once.
-- **Bump the version when the contract changes.** The number and the rule live in the *Releases* section of `README.md`: `MAJOR` when a file, a column or a folder changes, `MINOR` when a rule, a template or a view is added, `PATCH` when one is corrected. Add the dated line to its table in the same commit, and tag that commit (`git tag v1.0.2`).
+- **Bump the version when the contract changes.** The number and the rule live in the *Releases* section of `README.md`: `MAJOR` when the shape of the always-read files changes (a column in `TASK.md`, the role of `AGENTS.md`, `PROFILE.md` or `TASK.md`); `MINOR` when a rule, a template, a view or a folder is added or removed; `PATCH` when one is corrected. Add the dated line to its table in the same commit, and tag that commit (`git tag v1.1.0`).
 - **On a conflict, stop.** Do not pick a version by guessing: say what clashed, ask the user which one wins, resolve, then push.
 
-### 8.1 Two ways to use the notebook
+### 7.1 Two ways to use the notebook
 
 The mode is recorded in `PROFILE.md`; read it there instead of assuming.
 
@@ -124,7 +125,7 @@ The mode is recorded in `PROFILE.md`; read it there instead of assuming.
 
 **A session that changed the notebook is not finished until it is pushed.** Done means `git status` is clean and the commit is in the remote.
 
-## 9. Memory vs notebook: what stays where
+## 8. Memory vs notebook: what stays where
 
 Some agents (Hermes, Claude, ChatGPT and others) keep a small built-in memory that goes into every message, so it must stay tiny. Keep there **only**:
 
@@ -142,7 +143,7 @@ If it fails one, it is notebook material: a note in the right folder, linked fro
 
 Example: the user's figures for a form go to `Atlas/Answers/`; "never fill a form in their name without an OK" stays in memory, because it applies to every task and a slip sends something to the outside world.
 
-## 10. Audit the notebook
+## 9. Audit the notebook
 
 Do this once a month, and again whenever the notebook passes about 150 notes or the user says things feel out of date. It is a check, not a rewrite: report first, fix only what the user approves.
 
