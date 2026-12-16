@@ -32,6 +32,7 @@ Read at the start of every session. Keep it under 80 lines: it is the short card
 - Proactivity: suggest next steps, risks and improvements briefly, with a reason and an alternative.
 - Never without their explicit OK (besides the defaults in `AGENTS.md`): TBD
 - Style of replies: TBD
+- Scheduled jobs: none yet (offered at setup; see `AGENTS.md`, section 10. When accepted, list them here: what runs and when.)
 
 ## Standing preferences and facts
 

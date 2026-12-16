@@ -1,6 +1,6 @@
 ---
 created: 2026-12-09
-modified: 2026-12-09
+modified: 2026-12-16 18:05
 type: workflow
 tags:
   - workflow
@@ -34,6 +34,7 @@ tags:
 
 - Any text search works: `grep -r "\[\[" .`, an editor's global search, or the agent's own file tools.
 - If the notebook has a git repository, `git log --oneline -20` shows what changed since the last audit, which is where to look first.
+- The daily mechanical check (`audit_notes.py`, `AGENTS.md` section 10) can be run by hand at any time: `python3 "Effort/Workflows/Scheduled maintenance/audit_notes.py"`. It flags, it does not fix.
 
 ## Pitfalls and the user's corrections (dated)
 

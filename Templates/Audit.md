@@ -1,6 +1,6 @@
 ---
 created: "{{date:YYYY-MM-DD}} {{time:HH:mm}}"
-modified: {{date:YYYY-MM-DD}}
+modified: {{date:YYYY-MM-DD}} {{time:HH:mm}}
 type: audit
 tags:
   - audit
@@ -9,7 +9,7 @@ tags:
 # Audit {{date:YYYY-MM-DD}}
 
 - Scope: the whole notebook, or the folders named here.
-- Rules and steps: `AGENTS.md`, section 10, and `Effort/Workflows/Audit the notebook.md`.
+- Rules and steps: `AGENTS.md`, section 9, and `Effort/Workflows/Audit the notebook.md`.
 
 ## What was checked
 

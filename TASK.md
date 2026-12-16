@@ -18,6 +18,12 @@ Only what is open: what is missing and who does it. History goes in the linked n
 
 Newest first, at most ten rows, one line each:
 
-`- **Closed YYYY-MM-DD HH:mm** (created YYYY-MM-DD HH:mm): what was done, and the outcome.`
+`- **Closed YYYY-MM-DD HH:mm** (created YYYY-MM-DD HH:mm, owner user|agent): what was done. Outcome: the outcome.`
 
 When the tenth row arrives, the oldest leaves for `TASK-Archive.md` with the same two dates.
+
+## Discovered during the work
+
+Subtasks that show up mid-task and do not belong to an open row: one bullet each. Anything that waits on the user also gets a row in the table above.
+
+- *(nothing yet)*

@@ -42,6 +42,7 @@ You are the assistant opening this notebook for the first time. Your job now is 
 7. **Task mirror (Q11):** if the user says yes, create the project in the task app (its name goes in `PROFILE.md`) and one task per open row in `TASK.md`, with its due date. From then on the mirror follows `AGENTS.md`, section 6.
 8. **The agent's own memory (Q12):** if your agent has one, store one line: where this notebook is and that `AGENTS.md` must be read first.
 9. **Show the user** a short summary of what you wrote and ask: "Anything to change before I finish?"
+10. **Scheduled maintenance:** if your agent can run scheduled jobs, offer the list in `AGENTS.md`, section 10 (task rotation, notes audit, monthly audit, task mirror if there is one, weekly backup) and record the accepted ones in `PROFILE.md`. If it cannot, write that there so the next session does not ask again.
 
 ## Finish
 

@@ -1,6 +1,6 @@
 ---
 created: "{{date:YYYY-MM-DD}} {{time:HH:mm}}"
-modified: {{date:YYYY-MM-DD}}
+modified: {{date:YYYY-MM-DD}} {{time:HH:mm}}
 type: project
 status: active
 description:

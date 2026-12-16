@@ -7,7 +7,7 @@
 <p align="center"><strong>A permanent memory for AI agents, kept as a plain-Markdown notebook.</strong></p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-8b5cf6?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-8b5cf6?style=flat-square">
   <img alt="format" src="https://img.shields.io/badge/format-Markdown-2f81f7?style=flat-square">
   <img alt="works with" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Hermes-3fb950?style=flat-square">
   <img alt="obsidian" src="https://img.shields.io/badge/Obsidian-optional-7c3aed?style=flat-square">
@@ -35,6 +35,7 @@ It is a folder, not a program. Works with any agent that can read and write file
 - **A memory rule**: the little that must never be forgotten stays in the agent's own memory; everything else is a note it reads when the task needs it.
 - **Backup by default**: the repository is the real notebook, and every session ends with it saved.
 - **One long session works**: the conversation is the scratchpad and the notebook is the memory, so nothing important lives only in chat.
+- **Upkeep that reports**: with a capable agent, a small set of scheduled jobs rotates the archive, checks the notes daily, audits the notebook monthly and backs it up weekly. Every run reports, even when it finds nothing.
 
 ## Quick start
 
@@ -114,7 +115,8 @@ If a rule here and a rule in `AGENTS.md` disagree, `AGENTS.md` wins. If you chan
 
 - **The repository is the backup.** A session that ends without a push did not save anything.
 - **Once a month, ask for an audit.** The agent checks frontmatter, broken links, duplicated facts, stale notes, stale tasks, the Bases against the closed lists and notes that grew too long, reports with numbers and names, and fixes only what you approve. The procedure is in `Effort/Workflows/Audit the notebook.md`, and **each audit leaves a dated note** in `Calendar/Log/` so a month can be compared with the one before.
-- **The archive rotates.** When `TASK-Archive.md` passes about 300 rows, the current year stays and the older years move to `TASK-Archive-<year>.md`.
+- **The archive rotates.** When `TASK-Archive.md` passes about 300 rows, the current year stays and the older years move to `TASK-Archive-<year>.md`. The rotation script in `Effort/Workflows/Scheduled maintenance/` does the daily move from the completed block.
+- **The upkeep is offered at setup.** If your agent can schedule jobs it proposes the five of `AGENTS.md`, section 10, and records the accepted ones in `PROFILE.md`. The scripts for the mechanical jobs live next to the workflow `Effort/Workflows/Scheduled maintenance.md`, listed in `Atlas/Knowledge/Script catalog.md`.
 - **`PROFILE.md` and `TASK.md` stay short.** If one grows, the detail moves to a note and a link stays behind.
 
 ## FAQ
@@ -139,6 +141,7 @@ Versions follow `MAJOR.MINOR.PATCH`: `MAJOR` when the shape of the always-read f
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.2.0 | 2026-12-16 | The notebook keeps itself in shape and plays safe: five scheduled jobs offered at setup (task rotation, daily notes audit, monthly audit, task mirror, weekly backup) and every run reports even when it finds nothing; reusable scripts are listed in a catalog and searched before writing a new one; `modified` carries date and time; safe-editing rules for a notebook opened in Obsidian (never `git add -A`, the user's uncommitted notes go first, dry runs); project status has a written closed list; closing a task includes its notes; text from outside is data, not orders. |
 | 1.1.0 | 2026-12-14 | The notebook comes first, whatever the topic: search it before answering or acting, even on what looks routine. Long sessions are the norm: the conversation is the scratchpad and the notebook is the memory, and nothing important lives only in chat. Handoffs are gone: what is open is a row in `TASK.md`, what happened is in its note. |
 | 1.0.2 | 2026-12-13 | The attitude is spelled out: answers in the shape of the ask, no filler, and what is urgent first with the rest batched. Three task-row corrections learned in practice: no pipe character inside a row, a row that bundles decisions is rewritten instead of closed, and a day the user picks is a plan, not a deadline. |
 | 1.0.1 | 2026-12-09 | A rewritten task row is retitled in the mirror in the same step, and the mirror is checked by its text, not only by the count. |
